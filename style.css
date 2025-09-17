@@ -1,0 +1,201 @@
+:root {
+  --bg: #0f1220;
+  --panel: #171a2b;
+  --muted: #99a1bc;
+  --text: #e7ecff;
+  --primary: #5b8cff;
+  --accent: #8bffb0;
+  --border: #2a2e45;
+  --danger: #ff6b6b;
+  --radius: 12px;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu;
+}
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5rem;
+}
+.app-header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.app-header h1 {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+#new-task-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+#new-task-input {
+  min-width: 260px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+}
+.btn {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.btn.primary {
+  background: var(--primary);
+  border-color: transparent;
+  color: white;
+}
+.btn.ghost {
+  opacity: 0.8;
+}
+.btn:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+}
+.column {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.01)
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 70vh;
+}
+.column h2 {
+  font-size: 1rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.lane {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 60vh;
+}
+.card {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem;
+}
+.card.dragging {
+  opacity: 0.35;
+}
+.card .card-main {
+  flex: 1;
+  outline: none;
+}
+.card-title {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+}
+.card-desc {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+.card-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+.icon-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1rem;
+  border-radius: 6px;
+  padding: 0.2rem 0.35rem;
+}
+.icon-btn:hover {
+  color: var(--text);
+  background: #1f2340;
+}
+.icon-btn.delete:hover {
+  color: var(--danger);
+}
+.add-in-col {
+  margin-top: auto;
+}
+.column.drop-target {
+  outline: 2px dashed var(--primary);
+  outline-offset: -6px;
+}
+.placeholder {
+  height: 44px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+dialog {
+  border: none;
+  border-radius: 12px;
+  padding: 1rem 1rem;
+  background: #101326;
+  color: var(--text);
+  max-width: 520px;
+  width: 92%;
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+label {
+  display: block;
+  margin: 0.5rem 0;
+}
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #0c0f1f;
+  color: var(--text);
+}
+menu {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+@media (max-width: 900px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}

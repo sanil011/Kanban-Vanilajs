@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Kanban — Vanilla JS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="./style.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Kanban</h1>
+    <form id="new-task-form" aria-label="Add new task">
+      <input id="new-task-input" name="title" type="text" placeholder="Add a task…" maxlength="120" required />
+      <button type="submit" class="btn primary">Add</button>
+    </form>
+  </header>
+
+  <main class="board" id="board" aria-label="Kanban board">
+    <section class="column" data-column="todo" aria-labelledby="todo-h">
+      <h2 id="todo-h">To Do</h2>
+      <ul class="lane" id="lane-todo" role="list"></ul>
+      <button class="btn ghost add-in-col" data-target="todo" aria-label="Add card to To Do">+ Add</button>
+    </section>
+
+    <section class="column" data-column="inprogress" aria-labelledby="inprogress-h">
+      <h2 id="inprogress-h">In Progress</h2>
+      <ul class="lane" id="lane-inprogress" role="list"></ul>
+      <button class="btn ghost add-in-col" data-target="inprogress" aria-label="Add card to In Progress">+ Add</button>
+    </section>
+
+    <section class="column" data-column="done" aria-labelledby="done-h">
+      <h2 id="done-h">Done</h2>
+      <ul class="lane" id="lane-done" role="list"></ul>
+      <button class="btn ghost add-in-col" data-target="done" aria-label="Add card to Done">+ Add</button>
+    </section>
+  </main>
+
+  <!-- Dialog for editing -->
+  <dialog id="card-dialog" aria-label="Edit card">
+    <form method="dialog" id="card-form">
+      <h3 id="dlg-title">Edit Card</h3>
+      <label>Title
+        <input type="text" id="card-title" required maxlength="120" />
+      </label>
+      <label>Description
+        <textarea id="card-desc" rows="4" maxlength="1000" placeholder="Optional"></textarea>
+      </label>
+      <menu>
+        <button value="cancel" class="btn">Cancel</button>
+        <button value="save" class="btn primary">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <template id="card-template">
+    <li class="card" draggable="true">
+      <div class="card-main" tabindex="0">
+        <h4 class="card-title"></h4>
+        <p class="card-desc"></p>
+      </div>
+      <div class="card-actions">
+        <button class="icon-btn edit" title="Edit" aria-label="Edit">✎</button>
+        <button class="icon-btn delete" title="Delete" aria-label="Delete">🗑</button>
+      </div>
+    </li>
+  </template>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
